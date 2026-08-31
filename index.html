@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Estudantil</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px; margin: 30px auto; padding: 20px; background-color: #f4f4f9; }
+    h1 { text-align: center; color: #333; }
+    .form-box { display: flex; flex-direction: column; gap: 10px; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    input, select, button { padding: 10px; font-size: 15px; border: 1px solid #ccc; border-radius: 4px; }
+    button { background-color: #28a745; color: white; border: none; cursor: pointer; font-weight: bold; }
+    button:hover { background-color: #218838; }
+    ul { list-style: none; padding: 0; margin-top: 20px; }
+    li { background: #fff; margin-bottom: 10px; padding: 12px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; border-left: 6px solid #007bff; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    li.prova { border-left-color: #dc3545; }
+    li.trabalho { border-left-color: #ffc107; }
+    .delete-btn { background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <h1>Minha Agenda de Estudos</h1>
+
+  <div class="form-box">
+    <input type="text" id="taskName" placeholder="Nome da prova ou trabalho" required>
+    <input type="date" id="taskDate" required>
+    <select id="taskCategory">
+      <option value="prova">Prova</option>
+      <option value="trabalho">Trabalho</option>
+      <option value="outros">Outros</option>
+    </select>
+    <button onclick="addTask()">Adicionar Data</button>
+  </div>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    function addTask() {
+      const name = document.getElementById('taskName').value;
+      const date = document.getElementById('taskDate').value;
+      const category = document.getElementById('taskCategory').value;
+
+      if (!name || !date) {
+        alert('Preencha o nome e a data!');
+        return;
+      }
+
+      const ul = document.getElementById('taskList');
+      const li = document.createElement('li');
+      li.className = category;
+      li.innerHTML = `
+        <span><strong>${name}</strong> - ${date} (${category.toUpperCase()})</span>
+        <button class="delete-btn" onclick="this.parentElement.remove()">Excluir</button>
+      `;
+
+      ul.appendChild(li);
+
+      document.getElementById('taskName').value = '';
+      document.getElementById('taskDate').value = '';
+    }
+  </script>
+
+</body>
+</html>
